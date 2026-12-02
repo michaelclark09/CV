@@ -23,3 +23,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+      # Picked up by the Pages workflow, which publishes it for test-status.html to read
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: test-status
+          path: test-status.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,4 +1,5 @@
-# Publishes index.html and assets/ to GitHub Pages on every push to main.
+# Publishes the site to GitHub Pages on every push to main, runs the Playwright tests
+# against it, then publishes it again with the new results for the test status page.
 name: Deploy to GitHub Pages
 
 on:
@@ -13,6 +14,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  SITE_URL: https://michaelclark09.github.io/CV
+
 jobs:
   # Upload and deploy are separate jobs on purpose: in one job, the deploy can look for
   # the artifact before GitHub lists it (https://github.com/actions/deploy-pages/issues/451).
@@ -25,8 +29,12 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html _site/
+          cp index.html test-status.html _site/
           cp -r assets _site/
+
+      # Keep showing the last results until this deploy's tests report back
+      - name: Keep the previous test results
+        run: curl -fsSL "$SITE_URL/test-status.json" -o _site/test-status.json || rm -f _site/test-status.json
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
@@ -47,7 +55,51 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # run playwright tests using playwright.yml workflow
+  # Run the Playwright tests (playwright.yml) against the site just deployed
   playwright:
     needs: deploy
     uses: ./.github/workflows/playwright.yml
+
+  # Publish again with the new test-status.json, whether the tests passed or failed
+  build-results:
+    needs: [deploy, playwright]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html test-status.html _site/
+          cp -r assets _site/
+
+      - name: Add the test results
+        uses: actions/download-artifact@v7
+        with:
+          name: test-status
+          path: _site
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-results
+          path: _site
+
+  deploy-results:
+    needs: build-results
+    if: ${{ !cancelled() && needs.build-results.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-results
