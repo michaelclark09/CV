@@ -1,3 +1,5 @@
 index.html
 playwright-report
 test-results
+test-status.html
+test-status.json

@@ -180,6 +180,124 @@ svg {
   text-decoration: none;
 }
 
+/* Nav dropdown ("More"): opens on hover with a mouse, or on click, where it stays open
+   until clicked again, Escape is pressed or you click elsewhere (see main.js) */
+.site-nav__list {
+  margin-left: auto;
+}
+
+.nav-menu {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: -0.75rem; /* same spacing as between the other links */
+}
+
+.nav-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.nav-menu__toggle:hover,
+.nav-menu[data-open] .nav-menu__toggle {
+  color: var(--color-accent);
+}
+
+.nav-menu__chevron {
+  width: 0.8em;
+  height: 0.8em;
+  transition: transform 0.15s ease;
+}
+
+.nav-menu__dots {
+  display: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.nav-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 10rem;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgb(35 48 59 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0s linear 0.15s;
+}
+
+/* Invisible bridge over the gap, so the menu doesn't close while the mouse moves down to it */
+.nav-menu__panel::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: calc(0.5rem + 3px);
+}
+
+.nav-menu[data-open] .nav-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.nav-menu[data-open] .nav-menu__chevron {
+  transform: rotate(180deg);
+}
+
+/* Hover only on devices with a real pointer, so a tap on a phone doesn't leave it stuck open */
+@media (hover: hover) {
+  .nav-menu:not([data-suppress-hover]):hover .nav-menu__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .nav-menu:not([data-suppress-hover]):hover .nav-menu__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-menu__item {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-menu__item:hover,
+.nav-menu__item[aria-current='page'] {
+  background: var(--color-tint);
+  text-decoration: none;
+}
+
 /* Hero */
 .hero {
   padding-block: 4rem 3rem;
@@ -678,18 +796,54 @@ svg {
   }
 
   .site-nav__link {
-    padding-inline: 0.25rem;
+    padding-inline: 0.15rem;
     font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+  }
+
+  .nav-menu {
+    margin-left: -1rem;
   }
 
   .site-nav__link:focus-visible {
     outline-offset: -3px;
+  }
+
+  /* No room for the word "More" on a phone: show a ⋯ icon, keep the word for screen readers */
+  .nav-menu__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav-menu__chevron {
+    display: none;
+  }
+
+  .nav-menu__dots {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+/* The very narrowest phones (320px) need slightly smaller nav text to fit the menu button */
+@media screen and (max-width: 21.25em) {
+  .site-nav__link {
+    font-size: 0.6875rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .nav-menu__panel,
+  .nav-menu__chevron {
+    transition: none !important;
   }
 }
 

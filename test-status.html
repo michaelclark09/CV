@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test status – Michael Clark</title>
+  <meta name="description" content="Results from the latest automated Playwright test.">
+  <meta name="author" content="Michael Clark">
+  <meta name="theme-color" content="#F7F4EE">
+  <link rel="canonical" href="https://michaelclark09.github.io/CV/test-status.html">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/test-status.css?v=2">
+
+  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/test-status.js?v=2" defer></script>
+</head>
+<body>
+  <!-- Icon sprite: each icon is defined once and reused with <use>. Icons inherit text colour. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="icon-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9.5 2h5"/></symbol>
+    <symbol id="icon-commit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5"/><path d="M15.5 12H22"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="hatch" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Sections">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="./">M. Clark</a>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="./#profile">Profile</a></li>
+        <li><a class="site-nav__link" href="./#experience">Experience</a></li>
+        <li><a class="site-nav__link" href="./#skills">Skills</a></li>
+        <li><a class="site-nav__link" href="./#more">Background</a></li>
+        <li><a class="site-nav__link" href="./#contact">Contact</a></li>
+      </ul>
+
+      <!-- Dropdown sits outside the list: the list scrolls sideways on small screens, which would clip it -->
+      <div class="nav-menu" data-nav-menu>
+        <button class="site-nav__link nav-menu__toggle" type="button" aria-expanded="false" aria-controls="nav-menu-more">
+          <span class="nav-menu__label">More</span>
+          <svg class="nav-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          <svg class="nav-menu__dots" aria-hidden="true"><use href="#icon-dots"/></svg>
+        </button>
+        <ul class="nav-menu__panel" id="nav-menu-more">
+          <li>
+            <a class="nav-menu__item" href="test-status.html" aria-current="page">Test status</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <h1 class="hero__name hero__name--page">Test<br>status</h1>
+      <p class="lead status-intro">This site tests itself. Every time I push a change, GitHub Actions deploys it and then runs my Playwright tests against the live page in Chrome, Firefox and Safari, plus two phone sizes. These are the results from the latest run.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="section" aria-labelledby="latest-heading">
+      <div class="section-heading">
+        <svg aria-hidden="true"><use href="#icon-check"/></svg>
+        <h2 class="section-heading__title" id="latest-heading">Latest run</h2>
+      </div>
+
+      <p class="status-loading" data-status-loading>Loading the latest results…</p>
+
+      <div class="status-summary" data-testid="status-summary" data-status-summary hidden>
+        <div class="highlight status-highlight" data-status-highlight>
+          <p class="highlight__label" data-status-label></p>
+          <div class="highlight__text">
+            <p class="status-headline" data-status-headline></p>
+            <ul class="status-counts" data-status-counts aria-label="Totals"></ul>
+          </div>
+        </div>
+        <ul class="contact-list status-meta" data-status-meta aria-label="Run details"></ul>
+      </div>
+
+      <div class="highlight status-highlight status-highlight--empty" data-testid="status-empty" data-status-empty hidden>
+        <p class="highlight__label">No results yet</p>
+        <p class="highlight__text">The tests haven't reported back yet. They run straight after every deploy and take a few minutes, so check back shortly.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results-heading" data-status-results hidden>
+      <div class="section-heading">
+        <svg aria-hidden="true"><use href="#icon-list"/></svg>
+        <h2 class="section-heading__title" id="results-heading">Results</h2>
+      </div>
+
+      <ul class="status-legend" aria-label="Key">
+        <li><span class="status-pip status-pip--passed" aria-hidden="true"></span>Passed</li>
+        <li><span class="status-pip status-pip--failed" aria-hidden="true"></span>Failed</li>
+        <li><span class="status-pip status-pip--flaky" aria-hidden="true"></span>Passed on retry</li>
+        <li><span class="status-pip status-pip--skipped" aria-hidden="true"></span>Skipped</li>
+      </ul>
+
+      <div data-status-groups></div>
+    </section>
+  </main>
+
+  <div class="hatch" aria-hidden="true"></div>
+</body>
+</html>

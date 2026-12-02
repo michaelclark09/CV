@@ -11,10 +11,11 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   timeout: 30_000,
   expect: { timeout: 5_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
-  // Inline annotations in GitHub Actions + HTML report
+  // Inline annotations in GitHub Actions + HTML report.
+  // status-reporter writes test-status.json, which the test status page on the site displays.
   reporter: process.env.CI
-    ? [['github'], ['html', { open: 'never' }], ['list']]
-    : [['html', { open: 'on-failure' }], ['list']],
+    ? [['github'], ['html', { open: 'never' }], ['list'], ['./reporters/status-reporter.ts']]
+    : [['html', { open: 'on-failure' }], ['list'], ['./reporters/status-reporter.ts']],
 
   use: {
     baseURL: process.env.BASE_URL ?? 'https://michaelclark09.github.io/CV/',
